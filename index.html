@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chill-fi Demo V.0.1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <span id="background"></span>
+        <img draggable="false" id="element" src="kiki.png" alt="element">
+    </main>
+    <aside>
+        <input type="range" name="positionXElement" id="posXElementINPUT" min="-1000" max="1000">
+        <input type="range" name="positionYElement" id="posYElementINPUT" min="-1000" max="1000">
+        <input type="number" name="sizeElement" id="sizeElementINPUT" min="1" max="2000" value="300">
+        <input type="range" name="rotateElement" id="rotateElementINPUT" min="-360" max="360">
+        <input type="range" name="opacityElement" id="opacityElementINPUT" min="0" max="100" value="100">
+        <input type="text" name="sourceElement" id="sourceElementINPUT" minlength="5" maxlenght="250">
+        <button onclick='var sourceElementINPUT = document.getElementById("sourceElementINPUT").value; document.getElementById("element").src = sourceElementINPUT;'>apply</button>
+        <input type="text" name="background" id="sourceBackgroundINPUT" minlength="5" maxlenght="250">
+        <button onclick='var sourceBackgroundINPUT = document.getElementById("sourceBackgroundINPUT").value; document.getElementById("background").style.backgroundImage = "url(" + sourceBackgroundINPUT + ")"'>apply</button>
+        <input type="checkbox" name="sizeBackground" id="sizeBackgroundINPUT">
+    </aside>
+    <script src="script.js"></script>
+</body>
+</html>

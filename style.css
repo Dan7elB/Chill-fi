@@ -1,0 +1,65 @@
+body{
+    background-color: #16072D;
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+    color: white;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+main{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#background,#element{
+    position: absolute;
+    
+}
+
+#background{
+    width: 100vw;
+    height: 100vh;
+    background-image: url('https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.justus.ws%2Fmisc%2Fwindows-7-default-wallpaper%2Fwindows-7-default-wallpaper_2304x1440.png&f=1&nofb=1&ipt=5022d6123c277fe9d4b356d256b8468735b4c973bfe72027ee296e9862fc97c5&ipo=images');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#element{
+    transition: all 0.15s ease-out;
+}
+
+aside{
+    height: auto;
+    width: auto;
+    position: absolute;
+    top: 10px;
+    background-color: #43099aa6;
+    opacity: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1vw;
+    padding: 15px 15px;
+
+    transition: all 0.35s ease;
+}
+aside:hover{
+    opacity: 1;
+}
+@media screen and (max-width:768px) {
+    aside{
+        top: none;
+        background-color: #43099a;
+        padding: 50px 15px;
+        margin: 0px;
+    }
+}
