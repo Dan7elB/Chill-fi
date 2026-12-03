@@ -1,9 +1,12 @@
+html,body{overflow: hidden;position: fixed;}
 body{
     background-color: #16072D;
     margin: 0px;
     padding: 0px;
     overflow: hidden;
-    color: white;
+    color: #fff;
+    font-weight: bold;
+    font-family: Helvetica;
     user-select: none;
     display: flex;
     align-items: center;
@@ -16,11 +19,15 @@ main{
     display: flex;
     align-items: center;
     justify-content: center;
+    
+}
+h1,p,label{
+    margin: 0;
 }
 
 #background,#element{
     position: absolute;
-    
+    transition: transform 0.7s cubic-bezier(0, 0, 0.29, 1);
 }
 
 #background{
@@ -30,36 +37,92 @@ main{
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
+    
 }
 #element{
-    transition: all 0.15s ease-out;
+    transition: transform 0.5s cubic-bezier(0, 0, 0.29, 1), rotate 0.15s ease-out, opacity 0.15s ease-out, top 0.15s ease-out, left 0.15s ease-out;
+    position: relative !important;
 }
 
 aside{
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    display: grid;
+    grid-template-areas: "settings none" "settings none";
+    align-content: end;
+    align-items: end;
+    transition: backdrop-filter 0.7s ease;
+}
+#settings{
+    grid-area: settings;
+    height: 100vh;
+    width: 400px;
+    min-width: 250px;
+    max-width: 400px;
+    
+    background: #ffffff;
+    background: linear-gradient(68deg,rgba(255, 255, 255, 0.749) 0%, rgba(255, 255, 255, 0) 32%);
+    opacity: 1;
+
+    text-shadow: #16072d92 -1px 1px 2px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    
+
+    gap: 20px;
+    padding: 20px 20px 20px 20px;
+
+    position: relative;
+    left: -500px;
+    transition: all 0.55s cubic-bezier(0.64, 0.04, 0.34, 0.98);
+}
+#settings input{
+    transition: transform 0.4s ease-out;
+    height: min-content;
+    width: 80px;
+}
+#settings input[type=checkbox]{
+    width: auto;
+}
+#settings input:hover{
+    transform: scale(1.2);
+}
+#settings button{
+    transition: transform 0.2s ease, rotate 0.7s ease;
+    width: min-content;
+}
+#settings button:hover{
+    transform: scale(1.2);
+}
+#settings div{
     height: auto;
     width: auto;
-    position: absolute;
-    top: 10px;
-    background-color: #43099aa6;
-    opacity: 0;
-
     display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1vw;
-    padding: 15px 15px;
+    justify-content: space-between;
 
-    transition: all 0.35s ease;
+    /*grid-template-rows: auto auto auto;
+    grid-template-columns: auto;
+    align-items: start;*/
 }
+/*
+aside input{
+    margin: 0;
+}
+aside label{text-align: center;}
 aside:hover{
     opacity: 1;
-}
+}*/
 @media screen and (max-width:768px) {
-    aside{
-        top: none;
-        background-color: #43099a;
-        padding: 50px 15px;
-        margin: 0px;
+    #settings{
+        min-width: none;
+        width: calc(100vw - 40px);
+        max-width: none;
+        left: -100vw;
+    }
+    #settings input:in-range{
+        width: 20vw;
     }
 }
